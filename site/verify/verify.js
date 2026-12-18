@@ -5,7 +5,7 @@
 // blocks the proof names), and the caller passes the results to verify(). See fetch.js.
 
 import { CantCheckError, FormatError } from "./bytes.js";
-import { KNOWN_HINTS, malformed, parseCove, parseRecord, timestampedData } from "./cove.js";
+import { KNOWN_HINTS, NewerRecordError, parseCove, parseRecord, timestampedData } from "./cove.js";
 import {
   TimestampError,
   bitcoinBlocks,
@@ -68,11 +68,14 @@ export async function verify(contentSha256, cove, bio, blocks) {
     record = parseRecord(parsed.statement);
   } catch (e) {
     if (!(e instanceof FormatError)) throw e;
+    const newer = e instanceof NewerRecordError; // not invalid: a newer verifier may read it
     const checks = [
-      check("file", Outcome.FAIL, `Not a valid .cove file for a work: ${e.message}.`),
+      newer
+        ? check("file", Outcome.UNKNOWN, `Couldn't read the record: ${e.message}.`)
+        : check("file", Outcome.FAIL, `Not a valid .cove file for a work: ${e.message}.`),
       ...["signature", "key", "timestamp"].map((n) => check(n, Outcome.SKIPPED, "Not checked.")),
     ];
-    return { orcid: null, record: null, checks, publicKey: null, block: null, result: result(checks) };
+    return { orcid: null, record: null, checks, publicKey: null, block: null, result: result(checks), newer };
   }
 
   const [signatureCheck, publicKey] = await checkSignature(parsed);
@@ -81,16 +84,17 @@ export async function verify(contentSha256, cove, bio, blocks) {
   const replaced = bio && keyFingerprint ? (bio.keys.get(keyFingerprint) ?? null) : null;
   const [stamp, block] = await checkTimestamp(parsed, blocks, replaced, listed.outcome === Outcome.PASS);
   const checks = [checkFile(contentSha256, record), signatureCheck, listed, stamp];
-  return { orcid: record.orcid, record, checks, publicKey, block, result: result(checks) };
+  return { orcid: record.orcid, record, checks, publicKey, block, result: result(checks), newer: false };
 }
 
 /** A hint as the file check's evidence: what the signer says, never checked. */
 function describeHint(name, value) {
-  if (!KNOWN_HINTS.includes(name)) {
+  const rule = KNOWN_HINTS.get(name);
+  if (rule === undefined) {
     return `Unrecognised hint ${name}: ${value} (ignored; a newer sci-cove may know it).`;
   }
-  if (malformed(name, value)) {
-    return `The signer gives ${name} ${value}, which isn't a valid DOI (ignored).`;
+  if (!rule.accepts(value)) {
+    return `The signer gives ${name} ${value}, which isn't a valid ${rule.kind} (ignored).`;
   }
   return `The signer says ${name}: ${value} (not checked).`;
 }

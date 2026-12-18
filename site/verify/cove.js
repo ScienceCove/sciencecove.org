@@ -74,9 +74,11 @@ function dearmor(label, blockText) {
 
 export class InvalidRecordError extends FormatError {}
 
+/** A record of a newer version than this code reads: unreadable here, not invalid. */
+export class NewerRecordError extends InvalidRecordError {}
+
 export const CONTENT_DOI = "content-doi"; // the DOI of the work this file is a version of
 export const IN_REPLY_TO_DOI = "in-reply-to-doi"; // the DOI of the work this replies to
-export const KNOWN_HINTS = [CONTENT_DOI, IN_REPLY_TO_DOI];
 // The core fields' names, which a hint can't take.
 const CORE = ["sciencecove-record", "orcid", "content-sha256", "in-reply-to-sha256"];
 
@@ -84,14 +86,45 @@ const RECORD =
   /^sciencecove-record: 1\norcid: ([0-9X-]+)\ncontent-sha256: ([0-9a-f]{64})\n(?:in-reply-to-sha256: ([0-9a-f]{64})\n)?((?:[^\n]*\n)*)$/;
 // A hint line: a lowercase name, and a value of printable ASCII with no space at either end.
 const HINT = /^([a-z0-9]+(?:-[a-z0-9]+)*): ([!-~](?:[ -~]*[!-~])?)$/;
-const VERSION = /^sciencecove-record: ([0-9]+)\n/;
-// A DOI as records write it: lowercase, printable ASCII, no spaces.
-const DOI = /^10\.[0-9]+(?:\.[0-9]+)*\/[!-@[-~]+$/;
+const VERSION = /^sciencecove-record: ([1-9][0-9]*)\n/; // 01 is malformed, not newer
+// A DOI as records write it: ASCII letters in lowercase, other printable ASCII as it is, except
+// a "%" as %25, a space as %20, and each byte of a non-ASCII character's UTF-8 as %xx in
+// lowercase hex ("á" is %c3%a1). As _DOI in records.py.
+const DOI = /^10\.[0-9]+(?:\.[0-9]+)*\/(?:[!-$&-@[-~]|%25|%20|%[89a-f][0-9a-f])+$/;
+const UTF8 = new TextDecoder("utf-8", { fatal: true });
+
+function isDoi(value) {
+  if (!DOI.test(value)) return false;
+  const bytes = [];
+  for (let i = 0; i < value.length; i++) {
+    if (value[i] === "%") {
+      bytes.push(parseInt(value.slice(i + 1, i + 3), 16));
+      i += 2;
+    } else {
+      bytes.push(value.charCodeAt(i));
+    }
+  }
+  try {
+    UTF8.decode(new Uint8Array(bytes)); // the non-ASCII bytes must be valid UTF-8
+  } catch {
+    return false;
+  }
+  return true;
+}
+
+/** What a known hint's value must be: `kind` names it in messages ("isn't a valid DOI"). */
+const DOI_VALUE = Object.freeze({ kind: "DOI", accepts: isDoi });
+// Each known hint and what its value must be. A value it doesn't accept is shown as malformed,
+// never trusted; unknown hints can't be judged, so they never are. As KNOWN_HINTS in records.py.
+export const KNOWN_HINTS = new Map([
+  [CONTENT_DOI, DOI_VALUE],
+  [IN_REPLY_TO_DOI, DOI_VALUE],
+]);
 
 /**
  * Read a work record: { orcid, contentSha256, inReplyToSha256 (or null), hints }, where hints
- * is [[name, value], …] sorted by name. Unknown hints are kept, not rejected; a malformed or
- * misplaced one makes the record invalid. As parse_record in records.py.
+ * is [[name, value], …] in the record's order. Unknown hints are kept, in any order; a malformed,
+ * misplaced or repeated one makes the record invalid. As parse_record in records.py.
  */
 export function parseRecord(data) {
   const text = latin1(data);
@@ -100,7 +133,7 @@ export function parseRecord(data) {
   }
   const version = VERSION.exec(text);
   if (version && version[1] !== "1") {
-    throw new InvalidRecordError(
+    throw new NewerRecordError(
       `it's a version ${version[1]} record; this verifier reads version 1, and ` +
         "a newer one may read it",
     );
@@ -133,9 +166,7 @@ function parseHints(text, first) {
       }
       const [, name, value] = hint;
       if (CORE.includes(name)) throw new InvalidRecordError(`${name} is malformed, repeated or out of place`);
-      if (hints.length && name <= hints.at(-1)[0]) {
-        throw new InvalidRecordError("hints must be sorted by name, with none repeated");
-      }
+      if (hints.some(([seen]) => seen === name)) throw new InvalidRecordError(`hint ${name} is repeated`);
       hints.push([name, value]);
     });
   return hints;
@@ -143,9 +174,6 @@ function parseHints(text, first) {
 
 /** A record's hint by name, or null. */
 export const hint = (record, name) => record.hints.find(([n]) => n === name)?.[1] ?? null;
-
-/** Whether a known hint's value isn't what that hint allows. Unknown hints are never judged. */
-export const malformed = (name, value) => KNOWN_HINTS.includes(name) && !DOI.test(value);
 
 const ORCID = /^(?:https:\/\/orcid\.org\/)?([0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9Xx])$/;
 

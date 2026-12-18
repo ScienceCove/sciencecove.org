@@ -1650,6 +1650,283 @@
    "by": "claims to be by 0000-0002-1825-0097 \"Josiah Carberry\""
   },
   {
+   "name": "hints: DOIs with encoded characters",
+   "work_sha256": "434a078d8e59030cdc3d0b26d381f8ba7407656a54047b38bc699b01be4e7b6d",
+   "cove": "c2NpZW5jZWNvdmUtcmVjb3JkOiAxCm9yY2lkOiAwMDAwLTAwMDItMTgyNS0wMDk3CmNvbnRlbnQtc2hhMjU2OiA0MzRhMDc4ZDhlNTkwMzBjZGMzZDBiMjZkMzgxZjhiYTc0MDc2NTZhNTQwNDdiMzhiYzY5OWIwMWJlNGU3YjZkCmNvbnRlbnQtZG9pOiAxMC4yNjMyMS8lYzMlYTEuZ3V0aSVjMyVhOXJyZXouemFyemEuMDIuMjAxOC4wMwppbi1yZXBseS10by1kb2k6IDEwLjEvYSUyNWIlMjBjCi0tLS0tQkVHSU4gU1NIIFNJR05BVFVSRS0tLS0tClUxTklVMGxIQUFBQUFRQUFBRE1BQUFBTGMzTm9MV1ZrTWpVMU1Ua0FBQUFncGIyaTZzNWJsRC9LWkRRc2c4Vy9PbE44ZWoKQjBVMjJqeFlnUnpnUGdxcjBBQUFBVWQyOXlhMEJ6WTJsbGJtTmxZMjkyWlM1dmNtY0FBQUFBQUFBQUJuTm9ZVFV4TWdBQQpBRk1BQUFBTGMzTm9MV1ZrTWpVMU1Ua0FBQUJBSkNqZUV5c0hSSGZMdTg3Wll0ZXRNSHBJUWs3M3k5bHpibk5OczBVWk95Ck1SL090bTA0VDNXcThZS09VMGlHY21TVGREakdBSS9lTFIvalJsTVE3WEFBPT0KLS0tLS1FTkQgU1NIIFNJR05BVFVSRS0tLS0tCg==",
+   "bio": {
+    "keys": {
+     "SHA256:5XOFGxnZTKxdsI3wrbXBC224oMLE4kybH4xk2XMjm0w": null,
+     "SHA256:WWZI74xwaMCekWUkLSjxCP1BYISnv4e7CU0aiEthTmI": null
+    },
+    "name": "Josiah Carberry",
+    "problem": null
+   },
+   "blocks": {},
+   "expected": {
+    "result": "invalid",
+    "checks": [
+     {
+      "name": "file",
+      "outcome": "pass",
+      "summary": "The file matches the record (SHA-256 434a078d8e59\u2026).",
+      "details": [
+       "The signer says content-doi: 10.26321/%c3%a1.guti%c3%a9rrez.zarza.02.2018.03 (not checked).",
+       "The signer says in-reply-to-doi: 10.1/a%25b%20c (not checked)."
+      ]
+     },
+     {
+      "name": "signature",
+      "outcome": "fail",
+      "summary": "The signature is invalid: the record was changed or signed with another key.",
+      "details": []
+     },
+     {
+      "name": "key",
+      "outcome": "pass",
+      "summary": "Listed as active in the ORCID bio of 0000-0002-1825-0097 \"Josiah Carberry\".",
+      "details": []
+     },
+     {
+      "name": "timestamp",
+      "outcome": "pending",
+      "summary": "Not timestamped yet.",
+      "details": []
+     }
+    ]
+   },
+   "by": "claims to be by 0000-0002-1825-0097 \"Josiah Carberry\""
+  },
+  {
+   "name": "hint: DOI with uppercase hex",
+   "work_sha256": "434a078d8e59030cdc3d0b26d381f8ba7407656a54047b38bc699b01be4e7b6d",
+   "cove": "c2NpZW5jZWNvdmUtcmVjb3JkOiAxCm9yY2lkOiAwMDAwLTAwMDItMTgyNS0wMDk3CmNvbnRlbnQtc2hhMjU2OiA0MzRhMDc4ZDhlNTkwMzBjZGMzZDBiMjZkMzgxZjhiYTc0MDc2NTZhNTQwNDdiMzhiYzY5OWIwMWJlNGU3YjZkCmNvbnRlbnQtZG9pOiAxMC4xLyVDMyVBMQotLS0tLUJFR0lOIFNTSCBTSUdOQVRVUkUtLS0tLQpVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ3BiMmk2czVibEQvS1pEUXNnOFcvT2xOOGVqCkIwVTIyanhZZ1J6Z1BncXIwQUFBQVVkMjl5YTBCelkybGxibU5sWTI5MlpTNXZjbWNBQUFBQUFBQUFCbk5vWVRVeE1nQUEKQUZNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFCQUpDamVFeXNIUkhmTHU4N1pZdGV0TUhwSVFrNzN5OWx6Ym5OTnMwVVpPeQpNUi9PdG0wNFQzV3E4WUtPVTBpR2NtU1RkRGpHQUkvZUxSL2pSbE1RN1hBQT09Ci0tLS0tRU5EIFNTSCBTSUdOQVRVUkUtLS0tLQo=",
+   "bio": {
+    "keys": {
+     "SHA256:5XOFGxnZTKxdsI3wrbXBC224oMLE4kybH4xk2XMjm0w": null,
+     "SHA256:WWZI74xwaMCekWUkLSjxCP1BYISnv4e7CU0aiEthTmI": null
+    },
+    "name": "Josiah Carberry",
+    "problem": null
+   },
+   "blocks": {},
+   "expected": {
+    "result": "invalid",
+    "checks": [
+     {
+      "name": "file",
+      "outcome": "pass",
+      "summary": "The file matches the record (SHA-256 434a078d8e59\u2026).",
+      "details": [
+       "The signer gives content-doi 10.1/%C3%A1, which isn't a valid DOI (ignored)."
+      ]
+     },
+     {
+      "name": "signature",
+      "outcome": "fail",
+      "summary": "The signature is invalid: the record was changed or signed with another key.",
+      "details": []
+     },
+     {
+      "name": "key",
+      "outcome": "pass",
+      "summary": "Listed as active in the ORCID bio of 0000-0002-1825-0097 \"Josiah Carberry\".",
+      "details": []
+     },
+     {
+      "name": "timestamp",
+      "outcome": "pending",
+      "summary": "Not timestamped yet.",
+      "details": []
+     }
+    ]
+   },
+   "by": "claims to be by 0000-0002-1825-0097 \"Josiah Carberry\""
+  },
+  {
+   "name": "hint: DOI encoding ASCII",
+   "work_sha256": "434a078d8e59030cdc3d0b26d381f8ba7407656a54047b38bc699b01be4e7b6d",
+   "cove": "c2NpZW5jZWNvdmUtcmVjb3JkOiAxCm9yY2lkOiAwMDAwLTAwMDItMTgyNS0wMDk3CmNvbnRlbnQtc2hhMjU2OiA0MzRhMDc4ZDhlNTkwMzBjZGMzZDBiMjZkMzgxZjhiYTc0MDc2NTZhNTQwNDdiMzhiYzY5OWIwMWJlNGU3YjZkCmNvbnRlbnQtZG9pOiAxMC4xLyU0MQotLS0tLUJFR0lOIFNTSCBTSUdOQVRVUkUtLS0tLQpVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ3BiMmk2czVibEQvS1pEUXNnOFcvT2xOOGVqCkIwVTIyanhZZ1J6Z1BncXIwQUFBQVVkMjl5YTBCelkybGxibU5sWTI5MlpTNXZjbWNBQUFBQUFBQUFCbk5vWVRVeE1nQUEKQUZNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFCQUpDamVFeXNIUkhmTHU4N1pZdGV0TUhwSVFrNzN5OWx6Ym5OTnMwVVpPeQpNUi9PdG0wNFQzV3E4WUtPVTBpR2NtU1RkRGpHQUkvZUxSL2pSbE1RN1hBQT09Ci0tLS0tRU5EIFNTSCBTSUdOQVRVUkUtLS0tLQo=",
+   "bio": {
+    "keys": {
+     "SHA256:5XOFGxnZTKxdsI3wrbXBC224oMLE4kybH4xk2XMjm0w": null,
+     "SHA256:WWZI74xwaMCekWUkLSjxCP1BYISnv4e7CU0aiEthTmI": null
+    },
+    "name": "Josiah Carberry",
+    "problem": null
+   },
+   "blocks": {},
+   "expected": {
+    "result": "invalid",
+    "checks": [
+     {
+      "name": "file",
+      "outcome": "pass",
+      "summary": "The file matches the record (SHA-256 434a078d8e59\u2026).",
+      "details": [
+       "The signer gives content-doi 10.1/%41, which isn't a valid DOI (ignored)."
+      ]
+     },
+     {
+      "name": "signature",
+      "outcome": "fail",
+      "summary": "The signature is invalid: the record was changed or signed with another key.",
+      "details": []
+     },
+     {
+      "name": "key",
+      "outcome": "pass",
+      "summary": "Listed as active in the ORCID bio of 0000-0002-1825-0097 \"Josiah Carberry\".",
+      "details": []
+     },
+     {
+      "name": "timestamp",
+      "outcome": "pending",
+      "summary": "Not timestamped yet.",
+      "details": []
+     }
+    ]
+   },
+   "by": "claims to be by 0000-0002-1825-0097 \"Josiah Carberry\""
+  },
+  {
+   "name": "hint: DOI with half a character",
+   "work_sha256": "434a078d8e59030cdc3d0b26d381f8ba7407656a54047b38bc699b01be4e7b6d",
+   "cove": "c2NpZW5jZWNvdmUtcmVjb3JkOiAxCm9yY2lkOiAwMDAwLTAwMDItMTgyNS0wMDk3CmNvbnRlbnQtc2hhMjU2OiA0MzRhMDc4ZDhlNTkwMzBjZGMzZDBiMjZkMzgxZjhiYTc0MDc2NTZhNTQwNDdiMzhiYzY5OWIwMWJlNGU3YjZkCmNvbnRlbnQtZG9pOiAxMC4xLyVjMwotLS0tLUJFR0lOIFNTSCBTSUdOQVRVUkUtLS0tLQpVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ3BiMmk2czVibEQvS1pEUXNnOFcvT2xOOGVqCkIwVTIyanhZZ1J6Z1BncXIwQUFBQVVkMjl5YTBCelkybGxibU5sWTI5MlpTNXZjbWNBQUFBQUFBQUFCbk5vWVRVeE1nQUEKQUZNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFCQUpDamVFeXNIUkhmTHU4N1pZdGV0TUhwSVFrNzN5OWx6Ym5OTnMwVVpPeQpNUi9PdG0wNFQzV3E4WUtPVTBpR2NtU1RkRGpHQUkvZUxSL2pSbE1RN1hBQT09Ci0tLS0tRU5EIFNTSCBTSUdOQVRVUkUtLS0tLQo=",
+   "bio": {
+    "keys": {
+     "SHA256:5XOFGxnZTKxdsI3wrbXBC224oMLE4kybH4xk2XMjm0w": null,
+     "SHA256:WWZI74xwaMCekWUkLSjxCP1BYISnv4e7CU0aiEthTmI": null
+    },
+    "name": "Josiah Carberry",
+    "problem": null
+   },
+   "blocks": {},
+   "expected": {
+    "result": "invalid",
+    "checks": [
+     {
+      "name": "file",
+      "outcome": "pass",
+      "summary": "The file matches the record (SHA-256 434a078d8e59\u2026).",
+      "details": [
+       "The signer gives content-doi 10.1/%c3, which isn't a valid DOI (ignored)."
+      ]
+     },
+     {
+      "name": "signature",
+      "outcome": "fail",
+      "summary": "The signature is invalid: the record was changed or signed with another key.",
+      "details": []
+     },
+     {
+      "name": "key",
+      "outcome": "pass",
+      "summary": "Listed as active in the ORCID bio of 0000-0002-1825-0097 \"Josiah Carberry\".",
+      "details": []
+     },
+     {
+      "name": "timestamp",
+      "outcome": "pending",
+      "summary": "Not timestamped yet.",
+      "details": []
+     }
+    ]
+   },
+   "by": "claims to be by 0000-0002-1825-0097 \"Josiah Carberry\""
+  },
+  {
+   "name": "hint: DOI with an overlong encoding",
+   "work_sha256": "434a078d8e59030cdc3d0b26d381f8ba7407656a54047b38bc699b01be4e7b6d",
+   "cove": "c2NpZW5jZWNvdmUtcmVjb3JkOiAxCm9yY2lkOiAwMDAwLTAwMDItMTgyNS0wMDk3CmNvbnRlbnQtc2hhMjU2OiA0MzRhMDc4ZDhlNTkwMzBjZGMzZDBiMjZkMzgxZjhiYTc0MDc2NTZhNTQwNDdiMzhiYzY5OWIwMWJlNGU3YjZkCmNvbnRlbnQtZG9pOiAxMC4xLyVjMCVhZgotLS0tLUJFR0lOIFNTSCBTSUdOQVRVUkUtLS0tLQpVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ3BiMmk2czVibEQvS1pEUXNnOFcvT2xOOGVqCkIwVTIyanhZZ1J6Z1BncXIwQUFBQVVkMjl5YTBCelkybGxibU5sWTI5MlpTNXZjbWNBQUFBQUFBQUFCbk5vWVRVeE1nQUEKQUZNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFCQUpDamVFeXNIUkhmTHU4N1pZdGV0TUhwSVFrNzN5OWx6Ym5OTnMwVVpPeQpNUi9PdG0wNFQzV3E4WUtPVTBpR2NtU1RkRGpHQUkvZUxSL2pSbE1RN1hBQT09Ci0tLS0tRU5EIFNTSCBTSUdOQVRVUkUtLS0tLQo=",
+   "bio": {
+    "keys": {
+     "SHA256:5XOFGxnZTKxdsI3wrbXBC224oMLE4kybH4xk2XMjm0w": null,
+     "SHA256:WWZI74xwaMCekWUkLSjxCP1BYISnv4e7CU0aiEthTmI": null
+    },
+    "name": "Josiah Carberry",
+    "problem": null
+   },
+   "blocks": {},
+   "expected": {
+    "result": "invalid",
+    "checks": [
+     {
+      "name": "file",
+      "outcome": "pass",
+      "summary": "The file matches the record (SHA-256 434a078d8e59\u2026).",
+      "details": [
+       "The signer gives content-doi 10.1/%c0%af, which isn't a valid DOI (ignored)."
+      ]
+     },
+     {
+      "name": "signature",
+      "outcome": "fail",
+      "summary": "The signature is invalid: the record was changed or signed with another key.",
+      "details": []
+     },
+     {
+      "name": "key",
+      "outcome": "pass",
+      "summary": "Listed as active in the ORCID bio of 0000-0002-1825-0097 \"Josiah Carberry\".",
+      "details": []
+     },
+     {
+      "name": "timestamp",
+      "outcome": "pending",
+      "summary": "Not timestamped yet.",
+      "details": []
+     }
+    ]
+   },
+   "by": "claims to be by 0000-0002-1825-0097 \"Josiah Carberry\""
+  },
+  {
+   "name": "hint: DOI with a surrogate",
+   "work_sha256": "434a078d8e59030cdc3d0b26d381f8ba7407656a54047b38bc699b01be4e7b6d",
+   "cove": "c2NpZW5jZWNvdmUtcmVjb3JkOiAxCm9yY2lkOiAwMDAwLTAwMDItMTgyNS0wMDk3CmNvbnRlbnQtc2hhMjU2OiA0MzRhMDc4ZDhlNTkwMzBjZGMzZDBiMjZkMzgxZjhiYTc0MDc2NTZhNTQwNDdiMzhiYzY5OWIwMWJlNGU3YjZkCmNvbnRlbnQtZG9pOiAxMC4xLyVlZCVhMCU4MAotLS0tLUJFR0lOIFNTSCBTSUdOQVRVUkUtLS0tLQpVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ3BiMmk2czVibEQvS1pEUXNnOFcvT2xOOGVqCkIwVTIyanhZZ1J6Z1BncXIwQUFBQVVkMjl5YTBCelkybGxibU5sWTI5MlpTNXZjbWNBQUFBQUFBQUFCbk5vWVRVeE1nQUEKQUZNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFCQUpDamVFeXNIUkhmTHU4N1pZdGV0TUhwSVFrNzN5OWx6Ym5OTnMwVVpPeQpNUi9PdG0wNFQzV3E4WUtPVTBpR2NtU1RkRGpHQUkvZUxSL2pSbE1RN1hBQT09Ci0tLS0tRU5EIFNTSCBTSUdOQVRVUkUtLS0tLQo=",
+   "bio": {
+    "keys": {
+     "SHA256:5XOFGxnZTKxdsI3wrbXBC224oMLE4kybH4xk2XMjm0w": null,
+     "SHA256:WWZI74xwaMCekWUkLSjxCP1BYISnv4e7CU0aiEthTmI": null
+    },
+    "name": "Josiah Carberry",
+    "problem": null
+   },
+   "blocks": {},
+   "expected": {
+    "result": "invalid",
+    "checks": [
+     {
+      "name": "file",
+      "outcome": "pass",
+      "summary": "The file matches the record (SHA-256 434a078d8e59\u2026).",
+      "details": [
+       "The signer gives content-doi 10.1/%ed%a0%80, which isn't a valid DOI (ignored)."
+      ]
+     },
+     {
+      "name": "signature",
+      "outcome": "fail",
+      "summary": "The signature is invalid: the record was changed or signed with another key.",
+      "details": []
+     },
+     {
+      "name": "key",
+      "outcome": "pass",
+      "summary": "Listed as active in the ORCID bio of 0000-0002-1825-0097 \"Josiah Carberry\".",
+      "details": []
+     },
+     {
+      "name": "timestamp",
+      "outcome": "pending",
+      "summary": "Not timestamped yet.",
+      "details": []
+     }
+    ]
+   },
+   "by": "claims to be by 0000-0002-1825-0097 \"Josiah Carberry\""
+  },
+  {
    "name": "hint: uppercase name",
    "work_sha256": "434a078d8e59030cdc3d0b26d381f8ba7407656a54047b38bc699b01be4e7b6d",
    "cove": "c2NpZW5jZWNvdmUtcmVjb3JkOiAxCm9yY2lkOiAwMDAwLTAwMDItMTgyNS0wMDk3CmNvbnRlbnQtc2hhMjU2OiA0MzRhMDc4ZDhlNTkwMzBjZGMzZDBiMjZkMzgxZjhiYTc0MDc2NTZhNTQwNDdiMzhiYzY5OWIwMWJlNGU3YjZkClRpdGxlOiB4Ci0tLS0tQkVHSU4gU1NIIFNJR05BVFVSRS0tLS0tClUxTklVMGxIQUFBQUFRQUFBRE1BQUFBTGMzTm9MV1ZrTWpVMU1Ua0FBQUFncGIyaTZzNWJsRC9LWkRRc2c4Vy9PbE44ZWoKQjBVMjJqeFlnUnpnUGdxcjBBQUFBVWQyOXlhMEJ6WTJsbGJtTmxZMjkyWlM1dmNtY0FBQUFBQUFBQUJuTm9ZVFV4TWdBQQpBRk1BQUFBTGMzTm9MV1ZrTWpVMU1Ua0FBQUJBSkNqZUV5c0hSSGZMdTg3Wll0ZXRNSHBJUWs3M3k5bHpibk5OczBVWk95Ck1SL090bTA0VDNXcThZS09VMGlHY21TVGREakdBSS9lTFIvalJsTVE3WEFBPT0KLS0tLS1FTkQgU1NIIFNJR05BVFVSRS0tLS0tCg==",
@@ -1914,9 +2191,56 @@
    "by": null
   },
   {
-   "name": "hints: not sorted",
+   "name": "hints: in any order",
    "work_sha256": "434a078d8e59030cdc3d0b26d381f8ba7407656a54047b38bc699b01be4e7b6d",
-   "cove": "c2NpZW5jZWNvdmUtcmVjb3JkOiAxCm9yY2lkOiAwMDAwLTAwMDItMTgyNS0wMDk3CmNvbnRlbnQtc2hhMjU2OiA0MzRhMDc4ZDhlNTkwMzBjZGMzZDBiMjZkMzgxZjhiYTc0MDc2NTZhNTQwNDdiMzhiYzY5OWIwMWJlNGU3YjZkCmI6IHgKYTogeAotLS0tLUJFR0lOIFNTSCBTSUdOQVRVUkUtLS0tLQpVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ3BiMmk2czVibEQvS1pEUXNnOFcvT2xOOGVqCkIwVTIyanhZZ1J6Z1BncXIwQUFBQVVkMjl5YTBCelkybGxibU5sWTI5MlpTNXZjbWNBQUFBQUFBQUFCbk5vWVRVeE1nQUEKQUZNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFCQUpDamVFeXNIUkhmTHU4N1pZdGV0TUhwSVFrNzN5OWx6Ym5OTnMwVVpPeQpNUi9PdG0wNFQzV3E4WUtPVTBpR2NtU1RkRGpHQUkvZUxSL2pSbE1RN1hBQT09Ci0tLS0tRU5EIFNTSCBTSUdOQVRVUkUtLS0tLQo=",
+   "cove": "c2NpZW5jZWNvdmUtcmVjb3JkOiAxCm9yY2lkOiAwMDAwLTAwMDItMTgyNS0wMDk3CmNvbnRlbnQtc2hhMjU2OiA0MzRhMDc4ZDhlNTkwMzBjZGMzZDBiMjZkMzgxZjhiYTc0MDc2NTZhNTQwNDdiMzhiYzY5OWIwMWJlNGU3YjZkCnp6LWZ1dHVyZTogeApjb250ZW50LWRvaTogMTAuNTI4MS96ZW5vZG8uMTIzCi0tLS0tQkVHSU4gU1NIIFNJR05BVFVSRS0tLS0tClUxTklVMGxIQUFBQUFRQUFBRE1BQUFBTGMzTm9MV1ZrTWpVMU1Ua0FBQUFncGIyaTZzNWJsRC9LWkRRc2c4Vy9PbE44ZWoKQjBVMjJqeFlnUnpnUGdxcjBBQUFBVWQyOXlhMEJ6WTJsbGJtTmxZMjkyWlM1dmNtY0FBQUFBQUFBQUJuTm9ZVFV4TWdBQQpBRk1BQUFBTGMzTm9MV1ZrTWpVMU1Ua0FBQUJBSkNqZUV5c0hSSGZMdTg3Wll0ZXRNSHBJUWs3M3k5bHpibk5OczBVWk95Ck1SL090bTA0VDNXcThZS09VMGlHY21TVGREakdBSS9lTFIvalJsTVE3WEFBPT0KLS0tLS1FTkQgU1NIIFNJR05BVFVSRS0tLS0tCg==",
+   "bio": {
+    "keys": {
+     "SHA256:5XOFGxnZTKxdsI3wrbXBC224oMLE4kybH4xk2XMjm0w": null,
+     "SHA256:WWZI74xwaMCekWUkLSjxCP1BYISnv4e7CU0aiEthTmI": null
+    },
+    "name": "Josiah Carberry",
+    "problem": null
+   },
+   "blocks": {},
+   "expected": {
+    "result": "invalid",
+    "checks": [
+     {
+      "name": "file",
+      "outcome": "pass",
+      "summary": "The file matches the record (SHA-256 434a078d8e59\u2026).",
+      "details": [
+       "Unrecognised hint zz-future: x (ignored; a newer sci-cove may know it).",
+       "The signer says content-doi: 10.5281/zenodo.123 (not checked)."
+      ]
+     },
+     {
+      "name": "signature",
+      "outcome": "fail",
+      "summary": "The signature is invalid: the record was changed or signed with another key.",
+      "details": []
+     },
+     {
+      "name": "key",
+      "outcome": "pass",
+      "summary": "Listed as active in the ORCID bio of 0000-0002-1825-0097 \"Josiah Carberry\".",
+      "details": []
+     },
+     {
+      "name": "timestamp",
+      "outcome": "pending",
+      "summary": "Not timestamped yet.",
+      "details": []
+     }
+    ]
+   },
+   "by": "claims to be by 0000-0002-1825-0097 \"Josiah Carberry\""
+  },
+  {
+   "name": "hints: repeated",
+   "work_sha256": "434a078d8e59030cdc3d0b26d381f8ba7407656a54047b38bc699b01be4e7b6d",
+   "cove": "c2NpZW5jZWNvdmUtcmVjb3JkOiAxCm9yY2lkOiAwMDAwLTAwMDItMTgyNS0wMDk3CmNvbnRlbnQtc2hhMjU2OiA0MzRhMDc4ZDhlNTkwMzBjZGMzZDBiMjZkMzgxZjhiYTc0MDc2NTZhNTQwNDdiMzhiYzY5OWIwMWJlNGU3YjZkCmE6IHgKYTogeQotLS0tLUJFR0lOIFNTSCBTSUdOQVRVUkUtLS0tLQpVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ3BiMmk2czVibEQvS1pEUXNnOFcvT2xOOGVqCkIwVTIyanhZZ1J6Z1BncXIwQUFBQVVkMjl5YTBCelkybGxibU5sWTI5MlpTNXZjbWNBQUFBQUFBQUFCbk5vWVRVeE1nQUEKQUZNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFCQUpDamVFeXNIUkhmTHU4N1pZdGV0TUhwSVFrNzN5OWx6Ym5OTnMwVVpPeQpNUi9PdG0wNFQzV3E4WUtPVTBpR2NtU1RkRGpHQUkvZUxSL2pSbE1RN1hBQT09Ci0tLS0tRU5EIFNTSCBTSUdOQVRVUkUtLS0tLQo=",
    "bio": {
     "keys": {
      "SHA256:5XOFGxnZTKxdsI3wrbXBC224oMLE4kybH4xk2XMjm0w": null,
@@ -1932,7 +2256,7 @@
      {
       "name": "file",
       "outcome": "fail",
-      "summary": "Not a valid .cove file for a work: hints must be sorted by name, with none repeated.",
+      "summary": "Not a valid .cove file for a work: hint a is repeated.",
       "details": []
      },
      {
@@ -1958,9 +2282,9 @@
    "by": null
   },
   {
-   "name": "hints: repeated",
+   "name": "hints: repeated, not next to each other",
    "work_sha256": "434a078d8e59030cdc3d0b26d381f8ba7407656a54047b38bc699b01be4e7b6d",
-   "cove": "c2NpZW5jZWNvdmUtcmVjb3JkOiAxCm9yY2lkOiAwMDAwLTAwMDItMTgyNS0wMDk3CmNvbnRlbnQtc2hhMjU2OiA0MzRhMDc4ZDhlNTkwMzBjZGMzZDBiMjZkMzgxZjhiYTc0MDc2NTZhNTQwNDdiMzhiYzY5OWIwMWJlNGU3YjZkCmE6IHgKYTogeQotLS0tLUJFR0lOIFNTSCBTSUdOQVRVUkUtLS0tLQpVMU5JVTBsSEFBQUFBUUFBQURNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFBZ3BiMmk2czVibEQvS1pEUXNnOFcvT2xOOGVqCkIwVTIyanhZZ1J6Z1BncXIwQUFBQVVkMjl5YTBCelkybGxibU5sWTI5MlpTNXZjbWNBQUFBQUFBQUFCbk5vWVRVeE1nQUEKQUZNQUFBQUxjM05vTFdWa01qVTFNVGtBQUFCQUpDamVFeXNIUkhmTHU4N1pZdGV0TUhwSVFrNzN5OWx6Ym5OTnMwVVpPeQpNUi9PdG0wNFQzV3E4WUtPVTBpR2NtU1RkRGpHQUkvZUxSL2pSbE1RN1hBQT09Ci0tLS0tRU5EIFNTSCBTSUdOQVRVUkUtLS0tLQo=",
+   "cove": "c2NpZW5jZWNvdmUtcmVjb3JkOiAxCm9yY2lkOiAwMDAwLTAwMDItMTgyNS0wMDk3CmNvbnRlbnQtc2hhMjU2OiA0MzRhMDc4ZDhlNTkwMzBjZGMzZDBiMjZkMzgxZjhiYTc0MDc2NTZhNTQwNDdiMzhiYzY5OWIwMWJlNGU3YjZkCmE6IHgKYjogeAphOiB5Ci0tLS0tQkVHSU4gU1NIIFNJR05BVFVSRS0tLS0tClUxTklVMGxIQUFBQUFRQUFBRE1BQUFBTGMzTm9MV1ZrTWpVMU1Ua0FBQUFncGIyaTZzNWJsRC9LWkRRc2c4Vy9PbE44ZWoKQjBVMjJqeFlnUnpnUGdxcjBBQUFBVWQyOXlhMEJ6WTJsbGJtTmxZMjkyWlM1dmNtY0FBQUFBQUFBQUJuTm9ZVFV4TWdBQQpBRk1BQUFBTGMzTm9MV1ZrTWpVMU1Ua0FBQUJBSkNqZUV5c0hSSGZMdTg3Wll0ZXRNSHBJUWs3M3k5bHpibk5OczBVWk95Ck1SL090bTA0VDNXcThZS09VMGlHY21TVGREakdBSS9lTFIvalJsTVE3WEFBPT0KLS0tLS1FTkQgU1NIIFNJR05BVFVSRS0tLS0tCg==",
    "bio": {
     "keys": {
      "SHA256:5XOFGxnZTKxdsI3wrbXBC224oMLE4kybH4xk2XMjm0w": null,
@@ -1976,7 +2300,7 @@
      {
       "name": "file",
       "outcome": "fail",
-      "summary": "Not a valid .cove file for a work: hints must be sorted by name, with none repeated.",
+      "summary": "Not a valid .cove file for a work: hint a is repeated.",
       "details": []
      },
      {
@@ -2147,12 +2471,12 @@
    },
    "blocks": {},
    "expected": {
-    "result": "invalid",
+    "result": "couldn't check",
     "checks": [
      {
       "name": "file",
-      "outcome": "fail",
-      "summary": "Not a valid .cove file for a work: it's a version 2 record; this verifier reads version 1, and a newer one may read it.",
+      "outcome": "couldn't check",
+      "summary": "Couldn't read the record: it's a version 2 record; this verifier reads version 1, and a newer one may read it.",
       "details": []
      },
      {
@@ -2196,7 +2520,7 @@
      {
       "name": "file",
       "outcome": "fail",
-      "summary": "Not a valid .cove file for a work: it's a version 01 record; this verifier reads version 1, and a newer one may read it.",
+      "summary": "Not a valid .cove file for a work: not a Science Cove work record (version 1).",
       "details": []
      },
      {
