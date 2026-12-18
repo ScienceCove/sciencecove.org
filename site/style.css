@@ -75,6 +75,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* On wide screens, larger text and a column that grows with it: the same ~66 characters a
+   line (44rem at 18px), just bigger, so the page fills more of the screen. */
+@media (min-width: 70rem) {
+  body {
+    max-width: calc(36.9em + 2.5rem); /* the 41.5rem text column at 18px is 36.9em; plus padding */
+    font-size: 1.25rem;
+  }
+}
+
 a {
   color: var(--accent);
   text-decoration-thickness: 1px;
