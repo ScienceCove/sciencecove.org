@@ -1,28 +1,708 @@
+/* Science Cove: one stylesheet for every page. System fonts only; nothing loaded from elsewhere. */
+
 :root {
   color-scheme: light dark;
-  --bg: #fdfdfc;
-  --text: #1d1d1b;
-  --accent: #1f5f8b;
+  --bg: #f5eedd;
+  --bg-glow: #fbf7ec;
+  --surface: #fbf7ee;
+  --text: #2d2820;
+  --muted: #6a5f4f;
+  --line: #e2d6bc;
+  --code-bg: #eee4cd;
+  --accent: #0b6b70;
+  --accent-text: #ffffff;
+  --good: #1b7a3a;
+  --bad: #b3261e;
+  --wait: #8a5a00;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #161615;
-    --text: #e8e8e4;
-    --accent: #7db8e0;
+    --bg: #0e1a1c;
+    --bg-glow: #15282b;
+    --surface: #132225;
+    --text: #ece4d2;
+    --muted: #a3a69c;
+    --line: #24383b;
+    --code-bg: #0b1517;
+    --accent: #6cc4c0;
+    --accent-text: #0c1514;
+    --good: #6fcf8c;
+    --bad: #ff8a80;
+    --wait: #f0c060;
   }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Warm light at the top of the page, calm water at the bottom */
+html {
+  min-height: 100%;
+  position: relative;
+  background:
+    radial-gradient(ellipse 120% 40rem at 50% 0%, var(--bg-glow), transparent 70%) no-repeat,
+    var(--bg);
+}
+
+html::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 5rem;
+  background: var(--accent);
+  opacity: 0.12;
+  -webkit-mask: var(--waves) left bottom / 12rem 100% repeat-x;
+  mask: var(--waves) left bottom / 12rem 100% repeat-x;
+  pointer-events: none;
+}
+
+:root {
+  --waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 80' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M0 24 Q24 14 48 24 T96 24 T144 24 T192 24'/%3E%3Cpath d='M0 44 Q24 34 48 44 T96 44 T144 44 T192 44' opacity='.7'/%3E%3Cpath d='M0 64 Q24 54 48 64 T96 64 T144 64 T192 64' opacity='.45'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 body {
   margin: 0 auto;
-  max-width: 42rem;
-  padding: 2.5rem 1rem 3rem;
-  background: var(--bg);
+  max-width: 44rem;
+  padding: 0 1.25rem;
   color: var(--text);
-  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 1.125rem/1.65 var(--serif);
   overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
   color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 0 0 1rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+
+code {
+  font: 0.88em var(--mono);
+}
+
+:not(pre) > code {
+  white-space: nowrap;
+}
+
+pre {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+  background: var(--code-bg);
+  border-radius: 8px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+pre .comment {
+  color: var(--muted);
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+/* Header and footer */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.5rem 0;
+}
+
+.wordmark {
+  font: italic 600 1.2rem var(--serif);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font: 0.95rem var(--sans);
+}
+
+.site-header nav a {
+  color: var(--muted);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  color: var(--text);
+}
+
+.site-footer {
+  display: flex;
+  position: relative;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: 2rem;
+  padding: 1.5rem 0 6rem;
+  color: var(--muted);
+  font: 0.9rem var(--sans);
+}
+
+.site-footer a {
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+/* Sections */
+
+main > section {
+  padding: 2.5rem 0;
+}
+
+/* A small wave between sections, coloured like the links */
+main > section:not(.hero)::before {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 0.75rem;
+  margin-bottom: 2rem;
+  background: var(--accent);
+  opacity: 0.45;
+  -webkit-mask: var(--wave) left center / 1.5rem 100% repeat-x;
+  mask: var(--wave) left center / 1.5rem 100% repeat-x;
+}
+
+:root {
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M0 6 Q6 0 12 6 T24 6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+main > section.hero {
+  padding: 3.5rem 0 2.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 6vw, 3.1rem);
+  font-weight: 500;
+  margin: 0 0 1rem;
+  max-width: 18ch;
+}
+
+.lead {
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--muted);
+  max-width: 34rem;
+  margin: 0;
+}
+
+.hero-links {
+  font-family: var(--sans);
+  margin: 1.5rem 0 0;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.uses-title {
+  margin: 1.75rem 0 0.5rem;
+}
+
+.uses {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.uses li + li {
+  margin-top: 0.5rem;
+}
+
+.commands p {
+  margin: 1.25rem 0 0.4rem;
+}
+
+.commands pre {
+  margin: 0;
+}
+
+.commands + p {
+  margin-top: 1.75rem;
+}
+
+.claims {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.claims > div {
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.claims ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.claims li + li {
+  margin-top: 0.4rem;
+}
+
+/* Verify form */
+
+.card,
+.report,
+.badge,
+#verify-status,
+.note,
+.examples-box {
+  font-family: var(--sans);
+}
+
+.card {
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+input[type="url"],
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: 0.9rem var(--mono);
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+/* Hidden stays hidden, even where a rule here sets display. */
+[hidden] {
+  display: none !important;
+}
+
+input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 0.45rem;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font: 0.9rem var(--sans);
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: 600 1rem var(--sans);
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+#verify-status:empty {
+  display: none;
+}
+
+#verify-status {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.share {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font: 0.9rem var(--sans);
+  overflow-wrap: anywhere;
+}
+
+/* The drop zone, and the list of files given (verify/app.js) */
+
+.dropzone {
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.dropzone p {
+  margin: 0;
+}
+
+.dropzone .hint {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Touch screens can't drop files: just the button. */
+@media (hover: none) and (pointer: coarse) {
+  .drop-only {
+    display: none;
+  }
+}
+
+.dropzone.dragging {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+#verify-form .or {
+  display: block;
+  margin: 0.9rem 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Buttons that aren't the form's main one: inline and quiet. */
+button.secondary,
+button.remove {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: 500 0.9rem var(--sans);
+}
+
+button.add-links {
+  margin-top: 0.5rem;
+}
+
+button.remove {
+  padding: 0 0.45rem;
+  border-color: transparent;
+  background: none;
+  color: var(--muted);
+}
+
+button.remove:hover {
+  color: var(--bad);
+}
+
+.sources {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.source {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.source-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+}
+
+.source-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.source-info {
+  flex: 1;
+  min-width: 10rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.source-problem .source-info {
+  color: var(--bad);
+}
+
+.source-coves {
+  margin: 0.35rem 0 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line);
+  list-style: none;
+}
+
+.source-coves li + li {
+  margin-top: 0.25rem;
+}
+
+.source-coves .source-name {
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.needs {
+  margin: 0.4rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.needs p {
+  margin: 0;
+}
+
+.needs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.needs-actions input[type="url"] {
+  flex: 1;
+  min-width: 12rem;
+  width: auto;
+  padding: 0.3rem 0.5rem;
+  background: var(--surface);
+}
+
+/* Verify results: per work, then one report per .cove file */
+
+.work-results h3 {
+  margin: 1.5rem 0 0;
+  font: 600 1.05rem/1.4 var(--sans);
+  overflow-wrap: anywhere;
+}
+
+.work-count {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.report {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--wait);
+  border-radius: 10px;
+}
+
+.report h4 {
+  margin: 0;
+  font: 600 1rem/1.4 var(--sans);
+}
+
+.report .result {
+  color: var(--wait);
+}
+
+.result-valid {
+  border-left-color: var(--good);
+}
+
+.result-valid .result {
+  color: var(--good);
+}
+
+.result-invalid {
+  border-left-color: var(--bad);
+}
+
+.result-invalid .result {
+  color: var(--bad);
+}
+
+.cove-name {
+  margin: 0.2rem 0 0.9rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.cove-name code,
+.viewer .hash code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.checks {
+  margin: 0;
+}
+
+.checks dt {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.checks dd {
+  margin: 0 0 0.75rem;
+}
+
+.checks dd:last-child {
+  margin-bottom: 0;
+}
+
+.checks dd p {
+  margin: 0.1rem 0;
+}
+
+.checks dd ul {
+  margin: 0.2rem 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.outcome {
+  margin-left: 0.3rem;
+  padding: 0 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.outcome-pass {
+  color: var(--good);
+}
+
+.outcome-fail {
+  color: var(--bad);
+}
+
+.outcome-pending,
+.outcome-uncertain,
+.outcome-couldn-t-check,
+.outcome-not-checked {
+  color: var(--wait);
+}
+
+/* 404 page */
+
+main > h1:first-child {
+  margin-top: 3rem;
+}
+
+/* object-viewer.js: a wider page for showing a PDF */
+
+body.viewer {
+  max-width: 64rem;
+}
+
+.viewer .hash code {
+  font-size: 0.875rem;
+  word-break: break-all;
+}
+
+.viewer iframe.pdf {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  border: 1px solid var(--line);
+}
+
+/* Examples under the verify form (verify/examples.js) */
+
+.examples-box {
+  margin-top: 1.25rem;
+}
+
+.examples-box h3 {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.examples {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.examples a {
+  font-weight: 600;
 }

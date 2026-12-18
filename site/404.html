@@ -4,12 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found · Science Cove</title>
+  <!-- Only this site's own scripts and styles run. The object viewer downloads from Software
+       Heritage and shows a verified PDF in a blob: frame, which object-src 'none' doesn't stop
+       (checked in Chrome 155). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https:; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
+  <header class="site-header">
+    <a class="wordmark" href="/">Science Cove</a>
+  </header>
   <main>
     <h1>Page not found</h1>
     <p>There's nothing at this address. <a href="/">Go to the Science Cove home page.</a></p>
   </main>
+  <footer class="site-footer">
+    <span>Science Cove</span>
+    <span class="footer-links">
+      <a href="mailto:max@sciencecove.org">max@sciencecove.org</a>
+      <a href="https://github.com/ScienceCove/science-cove-python">Source for the sci-cove library and CLI</a>
+      <a href="https://github.com/ScienceCove/sciencecove.org">Source for this webpage</a>
+    </span>
+  </footer>
+  <script src="/object-viewer.js"></script>
 </body>
 </html>

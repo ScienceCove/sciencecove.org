@@ -3,12 +3,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Science Cove</title>
+  <title>Science Cove — Verifiable Research Records</title>
+  <meta name="description" content="Sign and timestamp papers, datasets, and reviews. Create a portable record of your research that anyone can verify, independent of publishers and repositories.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sciencecove.org/">
+  <meta property="og:title" content="Science Cove — Verifiable Research Records">
+  <meta property="og:description" content="Sign and timestamp papers, datasets, and reviews. Create a portable record of your research that anyone can verify, independent of publishers and repositories.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Only this site's own scripts and styles run. The verifier reads ORCID, Bitcoin explorers,
+       the https links a visitor gives it and the files next to them (Zenodo's API, GitHub's API).
+       GitHub Pages can't send this as a header. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="verify/app.js"></script>
 </head>
 <body>
+  <header class="site-header">
+    <a class="wordmark" href="/">Science Cove</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#install">Sign a file</a>
+      <a href="#verify">Verify</a>
+      <a href="#future">Roadmap</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
   <main>
-    <h1>Science Cove</h1>
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title">A verifiable record of your research, independent of publishers.</h1>
+      <p class="lead">Sign and timestamp a paper, dataset, or review. Keep the record private or share it anywhere. Readers can check who signed that exact version and when it was known to exist.</p>
+      <p class="hero-links"><a href="#install">Sign a file</a> · <a href="#verify">Verify a file</a> · <a href="#how-it-works">How it works</a> · <a href="https://github.com/ScienceCove/science-cove-python">Source on GitHub</a></p>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">Research should carry its own record</h2>
+      <p>Today, the record of who wrote what and when is scattered across journals, preprint servers, repositories, and review platforms. Each maintains its own database, and researchers depend on those platforms to preserve that history.</p>
+      <p>Science Cove is open-source infrastructure that lets researchers create a verifiable record of their work themselves. A journal can decide what to publish, and a repository can decide what to host, but neither needs to be the sole authority on the history of a piece of research.</p>
+
+      <h3 class="uses-title" id="how-it-works">How it works</h3>
+      <p>Sign any file with a cryptographic key linked to your <a href="https://orcid.org/">ORCID iD</a>. Science Cove writes a small companion file next to it containing the file's SHA-256 hash, your ORCID iD, your signature, and a publicly verifiable <a href="https://opentimestamps.org/">OpenTimestamps</a> proof.</p>
+      <ul class="uses">
+        <li><strong><code>paper.pdf</code></strong> — your original research file, unchanged.</li>
+        <li><strong><code>paper.pdf.&lt;ORCID&gt;.cove</code></strong> — your signed, timestamped record of that exact version.</li>
+      </ul>
+      <p>Keep them together, share them by email, deposit them in a repository, or host them on your own site. Each co-author can sign the same file independently. For a review, the <code>.cove</code> file also links to the exact version of the paper it replies to.</p>
+
+      <div class="claims">
+        <div>
+          <h3>What readers can verify</h3>
+          <ul>
+            <li>The file matches the signed version byte for byte.</li>
+            <li>The signing key is listed on the signer's ORCID record.</li>
+            <li>The signed record existed by an independently verifiable time, accurate to about two hours.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What it doesn't establish</h3>
+          <ul>
+            <li>That the signer wrote the content.</li>
+            <li>That the research is correct.</li>
+            <li>That no one had it earlier: if a file was public before it was signed, anyone could have signed it.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="uses-title">A record for more than published papers</h3>
+      <ul class="uses">
+        <li><strong>Research in progress.</strong> Sign a manuscript before sharing it with collaborators, uploading it to an AI tool for feedback, presenting at a conference, or submitting for review. Establish a record of that version without having to publish it.</li>
+        <li><strong>Datasets and intermediate results.</strong> Record datasets, experimental setups, protocols, and negative results as you produce them. Not every contribution needs to become a paper to have a record.</li>
+        <li><strong>Peer review.</strong> Sign a review and link it to the exact version of the paper you reviewed. Keep your own proof of that contribution, independent of the review platform.</li>
+        <li><strong>Anonymous submissions.</strong> Sign the version you submit for double-anonymous review and keep its <code>.cove</code> file private—it names your ORCID iD—until anonymity is no longer required.</li>
+        <li><strong>Authorship and integrity.</strong> Anyone can put your name on a PDF, including <a href="https://www.insidehighered.com/news/faculty/books-publishing/2026/11/13/ai-slop-papers-published-under-prominent-academics-names">AI-generated papers published under real academics' names</a>, and files get mirrored or rebuilt. Readers can check which works you confirmed and that their copy matches byte for byte.</li>
+        <li><strong>Research priority.</strong> If similar work appears later from another group or an AI system, your timestamp provides independent evidence that your version already existed.</li>
+      </ul>
+      <p class="note">This is an early release: its file formats may change before version 1.0.</p>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <h2 id="install-title">Sign your first file</h2>
+      <p>Use the <a href="https://github.com/ScienceCove/science-cove-python">open-source command-line tool</a> to sign and verify files. Readers can also <a href="#verify">verify in their browser</a> without installing anything.</p>
+      <div class="commands">
+        <p><strong>1. Install Science Cove</strong> from PyPI with <a href="https://docs.astral.sh/uv/">uv</a> or pip. You'll need a free <a href="https://orcid.org/register">ORCID iD</a>, Python 3.11 or later (uv can install it for you), and OpenSSH's <code>ssh-keygen</code> (included on macOS).</p>
+        <pre><code>uv tool install sci-cove
+# or, in a virtual environment
+pip install sci-cove</code></pre>
+        <p><strong>2. Link a signing key to your ORCID iD</strong> (once). Create a key, choose an existing SSH key, or use a hardware security key such as a YubiKey, then paste the lines it prints into your <a href="https://orcid.org/my-orcid">ORCID biography</a> with visibility set to <strong>Everyone</strong>.</p>
+        <pre><code>sci-cove init</code></pre>
+        <p><strong>3. Sign the exact file you plan to keep or share,</strong> writing <code>paper.pdf.&lt;ORCID&gt;.cove</code> next to it.</p>
+        <pre><code>sci-cove sign paper.pdf</code></pre>
+        <p><strong>4. Finalize the timestamp,</strong> usually 1 to 3 hours later, before publishing the file.</p>
+        <pre><code>sci-cove status</code></pre>
+        <p><strong>5. Keep or share your record.</strong> Keep the files privately as long as you like. When you're ready, publish the file and its <code>.cove</code> files together—for example in one <a href="https://zenodo.org/">Zenodo</a> record—so anyone can verify them from the record's DOI. If a service such as arXiv rebuilds your PDF from LaTeX, its copy won't match the one you signed: link to the Zenodo copy too.</p>
+        <p>At any time, list your signed works and their timestamps, or verify a file against the <code>.cove</code> files next to it:</p>
+        <pre><code>sci-cove list
+sci-cove verify paper.pdf</code></pre>
+      </div>
+      <p>For Linux and Windows setup, signing reviews, and key management, see <a href="https://github.com/ScienceCove/science-cove-python#readme">the README on GitHub</a>.</p>
+    </section>
+
+    <section id="verify" aria-labelledby="verify-title">
+      <h2 id="verify-title">Verify a file</h2>
+      <p>Check a signed research file without installing any software. Give a file and its <code>.cove</code> files, or paste a Zenodo record's DOI to bring both.</p>
+      <p class="note">Files you choose stay in your browser. They are never uploaded.</p>
+      <noscript><p class="note">Browser verification requires JavaScript. You can also check files from the command line with <code>sci-cove verify</code>.</p></noscript>
+      <form id="verify-form" class="card">
+        <div id="dropzone" class="dropzone">
+          <p><span class="drop-only"><strong>Drop files here</strong>, or </span><button type="button" id="choose-files" class="secondary">Choose files</button></p>
+          <p class="hint">The file and its <code>.cove</code> files together; the page pairs them.</p>
+          <input id="files" name="files" type="file" multiple hidden>
+        </div>
+        <label class="or" for="links">or paste links to files, <code>.cove</code> files, or a Zenodo record, one per line</label>
+        <textarea id="links" name="links" rows="2" placeholder="https://zenodo.org/records/…" autocomplete="off" spellcheck="false"></textarea>
+        <button type="button" id="add-links" class="secondary add-links">Add links</button>
+        <ul id="sources" class="sources" aria-label="Files to check" hidden></ul>
+        <button type="submit">Verify</button>
+      </form>
+      <p id="verify-status" role="status" aria-live="polite"></p>
+      <div id="results"></div>
+      <p class="note">To check keys and timestamps, your browser reads public records from ORCID and two Bitcoin block explorers, mempool.space and blockstream.info. If you paste links, it downloads only those links and matching files in the same Zenodo record or GitHub folder. For anything important, also check with <code>sci-cove verify</code>.</p>
+    </section>
+
+    <section id="future" aria-labelledby="future-title">
+      <h2 id="future-title">Where we're going</h2>
+      <p>Establishing a research record, disseminating research, and evaluating research are distinct activities. Researchers should be able to choose different tools and institutions for each. Science Cove starts with the research record.</p>
+      <ul class="uses">
+        <li><strong>Publishing in one step.</strong> <code>sci-cove publish</code> uploads a file and its <code>.cove</code> files to Zenodo together.</li>
+        <li><strong>Anonymous commitments.</strong> Publish a paper or review anonymously with a hash that names you only once you reveal a secret, making double-anonymous review possible when papers are posted publicly first.</li>
+        <li><strong>Anonymous author replies.</strong> Reply to a review as one of a paper's anonymous authors, verifiably, using ring signatures over keys committed in the paper.</li>
+        <li><strong>Portable signed reviews.</strong> Post a review and its <code>.cove</code> file to a platform such as PREreview in one step.</li>
+        <li><strong>Immediate timestamps.</strong> Add an <a href="https://www.rfc-editor.org/rfc/rfc3161">RFC 3161</a> timestamp for an exact time straight away, alongside the OpenTimestamps one that's final a few hours later.</li>
+      </ul>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get involved</h2>
+      <p>Science Cove is open-source infrastructure in early development. Interested in trying it in your lab, repository, or review process? Email <a href="mailto:max@sciencecove.org">max@sciencecove.org</a>.</p>
+    </section>
+
   </main>
+
+  <footer class="site-footer">
+    <span>Science Cove</span>
+    <span class="footer-links">
+      <a href="mailto:max@sciencecove.org">max@sciencecove.org</a>
+      <a href="https://github.com/ScienceCove/science-cove-python">Source for the sci-cove library and CLI</a>
+      <a href="https://github.com/ScienceCove/sciencecove.org">Source for this webpage</a>
+    </span>
+  </footer>
 </body>
 </html>

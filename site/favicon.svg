@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Three waves, as between the page's sections, in the link colour. -->
+  <style>
+    path { fill: none; stroke: #0b6b70; stroke-width: 3; stroke-linecap: round; }
+    @media (prefers-color-scheme: dark) { path { stroke: #6cc4c0; } }
+  </style>
+  <path d="M3 9 Q7.25 5 11.5 9 T20 9 T28.5 9"/>
+  <path d="M3 16 Q7.25 12 11.5 16 T20 16 T28.5 16" opacity=".75"/>
+  <path d="M3 23 Q7.25 19 11.5 23 T20 23 T28.5 23" opacity=".5"/>
+</svg>
